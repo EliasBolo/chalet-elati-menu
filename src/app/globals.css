@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0c0c0b;
+  --bg-surface: #151412;
+  --bg-surface-elevated: #1c1a17;
+  --gold: #c8a96a;
+  --gold-soft: #e3cc99;
+  --gold-muted: rgba(200, 169, 106, 0.16);
+  --text-primary: #f4f1ea;
+  --text-secondary: #9e978b;
+  --hairline: rgba(244, 241, 234, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif-display), Georgia, serif;
+}
+
+.tabular-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide horizontal scrollbar on sticky category strip while preserving touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle ambient mountain glow */
+.hero-glow {
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    rgba(200, 169, 106, 0.09) 0%,
+    rgba(200, 169, 106, 0.02) 55%,
+    transparent 80%
+  );
+}
