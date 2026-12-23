@@ -7,10 +7,14 @@ Generate the print-ready ISO A4 (210 x 297 mm) Chalet Elati — Limited Christma
 - Fonts (EB Garamond, Manrope, Greek subsets) and the official logo are embedded as base64.
 - 6 pages = 3 double-sided A4 sheets.
 
-Usage:  python3 print/generate_menu_pdf.py
+Usage:  python3 print/generate_menu_pdf.py [--lang el|en]
+
+  --lang el (default) -> print/chalet-elati-menu-a4.pdf
+  --lang en           -> print/chalet-elati-menu-a4-en.pdf
 """
 from __future__ import annotations
 
+import argparse
 import base64
 import html
 import io
@@ -28,11 +32,31 @@ ROOT = Path(__file__).resolve().parent.parent
 PRINT_DIR = ROOT / "print"
 MENU_TS = ROOT / "src" / "data" / "menu.ts"
 LOGO = ROOT / "public" / "logo.webp"
-OUT_PDF = PRINT_DIR / "chalet-elati-menu-a4.pdf"
-OUT_HTML = PRINT_DIR / "menu-a4.html"
 
 DIGITAL_MENU_URL = "https://chalet-elati-menu.netlify.app"
 LANG = "el"
+
+# Fixed (non-menu) copy per language. Greek strings are identical to the original edition.
+UI = {
+    "el": {
+        "cover_sub": "Περιορισμένο Χριστουγεννιάτικο Μενού",
+        "footer_place": "Ελάτη Αρκαδίας",
+        "snacks_sweets": "Snacks & Γλυκά",
+        "qr_title": "Ψηφιακό Μενού",
+        "qr_sub": "Digital Menu · Σκανάρετε",
+        "thanks": "Καλές Γιορτές!",
+        "tax": "Οι τιμές περιλαμβάνουν όλους τους νόμιμους φόρους.",
+    },
+    "en": {
+        "cover_sub": "Seasonal Tasting &amp; Drinks",
+        "footer_place": "Elati &nbsp;·&nbsp; Arcadia",
+        "snacks_sweets": "Snacks & Desserts",
+        "qr_title": "Digital Menu",
+        "qr_sub": "Scan for Menu",
+        "thanks": "Happy Holidays!",
+        "tax": "All prices include applicable taxes.",
+    },
+}
 
 FONT_DIR = Path("/usr/share/fonts/truetype/sand-box/google")
 NEXT_MEDIA = ROOT / ".next" / "static" / "media"
@@ -182,7 +206,7 @@ def interior(num: int, body: str, logo: str, cls: str = "") -> str:
   {frame()}
   <header class="top"><img class="mini-logo" src="{logo}" alt="Chalet Elati"><span class="top-label">Limited Christmas Menu</span></header>
   <div class="content">{body}</div>
-  <footer class="bottom"><span>chalet-elati.gr</span><span class="pageno">{num:02d}</span><span>Ελάτη Αρκαδίας</span></footer>
+  <footer class="bottom"><span>chalet-elati.gr</span><span class="pageno">{num:02d}</span><span>{UI[LANG]["footer_place"]}</span></footer>
 </section>'''
 
 
@@ -305,6 +329,7 @@ def build_html(cats: list[dict]) -> str:
     food_main = [s for s in food["subcategories"] if s["id"] != "snacks"]
     snacks = [s for s in food["subcategories"] if s["id"] == "snacks"]
 
+    t = UI[LANG]
     cover = f'''<section class="page cover">
   <div class="glow"></div>{frame()}
   <div class="cover-inner">
@@ -312,7 +337,7 @@ def build_html(cats: list[dict]) -> str:
     <img class="cover-logo" src="{logo}" alt="Chalet Elati">
     {divider("70mm")}
     <span class="badge">Limited Christmas Menu</span>
-    <p class="cover-el">Περιορισμένο Χριστουγεννιάτικο Μενού</p>
+    <p class="cover-el">{t["cover_sub"]}</p>
     <div class="stars-row">{STAR}{STAR.replace('class="star"', 'class="star big"')}{STAR}</div>
     <div class="cover-foot"><span class="rule"></span><span class="site">chalet-elati.gr</span></div>
   </div>
@@ -321,7 +346,7 @@ def build_html(cats: list[dict]) -> str:
     subs = {s["id"]: s for s in coffee["subcategories"]}
     p2 = interior(2, cat_header(coffee["title"][LANG]) + '<div class="cards">' + "".join(card(s) for s in coffee["subcategories"]) + "</div>", logo, cls="compact")
     p3 = interior(3, cat_header(food["title"][LANG]) + '<div class="cards">' + "".join(card(s) for s in food_main) + "</div>", logo, cls="dense")
-    p4 = interior(4, cat_header("Snacks & Γλυκά") + '<div class="cards">' + "".join(card(s) for s in snacks) + "</div>"
+    p4 = interior(4, cat_header(t["snacks_sweets"]) + '<div class="cards">' + "".join(card(s) for s in snacks) + "</div>"
                   + cat_header(sweets["title"][LANG]).replace('class="cat"', 'class="cat second"')
                   + '<div class="cards">' + "".join(card(s) for s in sweets["subcategories"]) + "</div>", logo, cls="spread")
     p5 = interior(5, cat_header(wines["title"][LANG]) + '<div class="cards">' + "".join(card(s) for s in wines["subcategories"]) + "</div>", logo, cls="spread")
@@ -332,16 +357,16 @@ def build_html(cats: list[dict]) -> str:
     <img class="back-logo" src="{logo}" alt="Chalet Elati">
     {divider("56mm")}
     <div class="qr-wrap"><img src="{qr_uri(DIGITAL_MENU_URL)}" alt="QR"></div>
-    <p class="qr-title">Ψηφιακό Μενού</p>
-    <p class="qr-sub">Digital Menu · Σκανάρετε</p>
+    <p class="qr-title">{t["qr_title"]}</p>
+    <p class="qr-sub">{t["qr_sub"]}</p>
     <p class="qr-url">{DIGITAL_MENU_URL.replace("https://", "")}</p>
-    <p class="thanks">Καλές Γιορτές!</p>
-    <div class="cover-foot"><p class="tax">Οι τιμές περιλαμβάνουν όλους τους νόμιμους φόρους.</p><span class="rule"></span><span class="site">chalet-elati.gr</span></div>
+    <p class="thanks">{t["thanks"]}</p>
+    <div class="cover-foot"><p class="tax">{t["tax"]}</p><span class="rule"></span><span class="site">chalet-elati.gr</span></div>
   </div>
 </section>'''
 
     return f'''<!doctype html>
-<html lang="el"><head><meta charset="utf-8"><title>Chalet Elati — Limited Christmas Menu (A4)</title>
+<html lang="{LANG}"><head><meta charset="utf-8"><title>Chalet Elati — Limited Christmas Menu (A4)</title>
 <style>
 {font_faces()}
 {CSS}
@@ -356,14 +381,21 @@ def build_html(cats: list[dict]) -> str:
 
 
 def main():
+    global LANG
+    ap = argparse.ArgumentParser(description="Generate the print-ready A4 Chalet Elati menu PDF.")
+    ap.add_argument("--lang", choices=["el", "en"], default="el")
+    args = ap.parse_args()
+    LANG = args.lang
+    out_pdf = PRINT_DIR / ("chalet-elati-menu-a4.pdf" if LANG == "el" else f"chalet-elati-menu-a4-{LANG}.pdf")
+    out_html = PRINT_DIR / ("menu-a4.html" if LANG == "el" else f"menu-a4-{LANG}.html")
     PRINT_DIR.mkdir(parents=True, exist_ok=True)
     cats = load_menu()
-    OUT_HTML.write_text(build_html(cats), encoding="utf-8")
+    out_html.write_text(build_html(cats), encoding="utf-8")
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
                     "--run-all-compositor-stages-before-draw", "--virtual-time-budget=5000",
-                    f"--print-to-pdf={OUT_PDF}", OUT_HTML.as_uri()], check=True, capture_output=True)
-    print("Wrote", OUT_PDF)
+                    f"--print-to-pdf={out_pdf}", out_html.as_uri()], check=True, capture_output=True)
+    print("Wrote", out_pdf)
 
 
 if __name__ == "__main__":
