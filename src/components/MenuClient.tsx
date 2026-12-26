@@ -238,6 +238,133 @@ export default function MenuClient() {
         </div>
       </main>
 
+      {/* Google Reviews & Social — bottom of the catalogue */}
+      <section
+        aria-labelledby="google-reviews-heading"
+        className="mx-auto max-w-2xl px-4 pb-16 sm:px-6"
+      >
+        <div className="rounded-2xl border border-[rgba(200,169,106,0.22)] bg-[#151412] px-5 py-8 text-center sm:px-7 sm:py-9">
+          <div
+            className="flex items-center justify-center gap-1 text-[13px] tracking-[0.28em] text-[#c8a96a]"
+            aria-hidden="true"
+          >
+            <span>★</span>
+            <span>★</span>
+            <span>★</span>
+            <span>★</span>
+            <span>★</span>
+          </div>
+
+          <h2
+            id="google-reviews-heading"
+            className="font-serif-display mt-4 text-[26px] leading-tight font-medium tracking-[0.02em] text-[#f4f1ea] sm:text-[30px]"
+          >
+            {lang === "el"
+              ? "Αφήστε μας μια κριτική στο Google"
+              : "Leave us a Google Review"}
+          </h2>
+          <p className="mt-2 text-[13.5px] leading-relaxed font-light text-[#9e978b]">
+            {lang === "el"
+              ? "Η γνώμη σας σημαίνει πολλά για εμάς"
+              : "Your feedback means a lot to us"}
+          </p>
+
+          <div className="mt-6 flex justify-center">
+            <div className="rounded-2xl border border-[rgba(200,169,106,0.38)] bg-[#f8f5ee] p-2.5 shadow-[0_0_0_6px_rgba(200,169,106,0.06)]">
+              <img
+                src="/google-review-qr.svg"
+                alt={
+                  lang === "el"
+                    ? "QR κωδικός για κριτική στο Google"
+                    : "QR code to leave a Google review"
+                }
+                width={156}
+                height={156}
+                className="block h-[156px] w-[156px] rounded-lg"
+              />
+            </div>
+          </div>
+
+          <a
+            href="https://search.google.com/local/writereview?placeid=ChIJCXxUuC1sYBMRyYrW8v-jmw0"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-[rgba(200,169,106,0.45)] bg-[#c8a96a]/10 px-5 py-2.5 text-[12px] font-medium tracking-[0.16em] text-[#e3cc99] uppercase transition-colors duration-200 hover:border-[#c8a96a] hover:bg-[#c8a96a]/20"
+          >
+            {lang === "el" ? "Γράψτε μια κριτική" : "Write a Review"}
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <div
+            className="mx-auto mt-8 flex w-full max-w-[220px] items-center gap-3"
+            aria-hidden="true"
+          >
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c8a96a]/40 to-[#c8a96a]/60" />
+            <span className="text-[10px] text-[#c8a96a]">✦</span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#c8a96a]/40 to-[#c8a96a]/60" />
+          </div>
+
+          <p className="mt-5 text-[11px] font-medium tracking-[0.22em] text-[#9e978b] uppercase">
+            {lang === "el" ? "Ακολουθήστε μας" : "Follow us"}
+          </p>
+
+          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href="https://www.instagram.com/chalet.elati/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#c8a96a]/30 bg-[#151412] px-4 py-2 text-[12.5px] font-medium tracking-[0.04em] text-[#f4f1ea] transition-colors duration-200 hover:border-[#c8a96a]/70 hover:bg-[#1c1a17]"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="text-[#c8a96a]"
+              >
+                <rect
+                  x="3.2"
+                  y="3.2"
+                  width="17.6"
+                  height="17.6"
+                  rx="5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4.1"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+                <circle cx="17.15" cy="6.85" r="1.05" fill="currentColor" />
+              </svg>
+              Instagram
+            </a>
+            <a
+              href="https://www.facebook.com/chalet.elati"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#c8a96a]/30 bg-[#151412] px-4 py-2 text-[12.5px] font-medium tracking-[0.04em] text-[#f4f1ea] transition-colors duration-200 hover:border-[#c8a96a]/70 hover:bg-[#1c1a17]"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                className="text-[#c8a96a]"
+              >
+                <path d="M14.2 8.4V6.9c0-.7.5-1.1 1.2-1.1h1.5V3.2h-2.2c-2.5 0-4.1 1.6-4.1 4.1v1.1H8.7v2.8h1.9V21h3.1v-9.8h2.4l.4-2.8h-2.3Z" />
+              </svg>
+              Facebook
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Minimal Footer */}
       <footer className="border-t border-[rgba(244,241,234,0.07)] bg-[#0a0a09] px-5 py-10 text-center">
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-3">
